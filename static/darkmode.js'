@@ -1,0 +1,7 @@
+document.addEventListener("DOMContentLoaded", function () {
+    const toggleBtn = document.getElementById("darkToggle");
+    toggleBtn.addEventListener("click", () => {
+        alert("Button clicked!"); // test if click works
+        document.body.classList.toggle("dark-mode");
+    });
+});

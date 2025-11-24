@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Recommendations for mood: <span class="badge bg-info text-dark">{{ mood }}</span></h3>
+
+<!-- Filters bar re-usable on results (affects infinite scroll fetches) -->
+<div class="card p-3 mb-3">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label">Cuisine</label>
+      <select id="fltCuisine" class="form-select">
+        <option value="any">Any</option>
+        <option>Indian</option><option>Italian</option><option>Mexican</option>
+        <option>Chinese</option><option>Thai</option><option>American</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Diet</label>
+      <select id="fltDiet" class="form-select">
+        <option value="none">None</option>
+        <option>vegetarian</option><option>vegan</option>
+        <option>gluten free</option><option>ketogenic</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Max time (mins)</label>
+      <input id="fltTime" type="number" min="5" step="5" class="form-control" placeholder="30">
+    </div>
+    <div class="col-md-3">
+      <button id="applyFilters" class="btn btn-outline-primary w-100">Apply</button>
+    </div>
+  </div>
+</div>
+
+<div id="grid" class="row"></div>
+
+<div id="spinner" class="spinner-border text-primary d-none mx-auto my-4" role="status">
+  <span class="visually-hidden">Loading...</span>
+</div>
+
+<button id="loadMore" class="btn btn-secondary w-100 mt-2">Load more</button>
+
+<script>
+  const mood = "{{ mood }}";
+</script>
+{% endblock %}

@@ -1,0 +1,20 @@
+/* from your animated theme + extras */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  min-height: 100vh;
+  transition: background 0.5s, color 0.5s;
+}
+.navbar { box-shadow: 0 4px 12px rgba(0,0,0,.15); animation: slideDown .6s ease; }
+.card { border: none; border-radius: 18px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,.15); }
+.btn { border-radius: 999px; }
+
+.spinner-border { display:block; }
+
+.heatmap-grid {
+  display: grid; grid-template-columns: repeat(30, 12px); gap: 6px;
+}
+.heat-cell { width: 12px; height: 12px; border-radius: 3px; }
+
+@keyframes slideDown { from { transform: translateY(-100%); opacity:0;} to { transform: translateY(0); opacity:1;} }

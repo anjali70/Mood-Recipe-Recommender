@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <title>Mood History</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>{{ current_user.username }}'s Mood History</h1>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a> |
+    <a href="{{ url_for('logout') }}">Logout</a>
+    <hr>
+
+    {% if moods %}
+        <ul>
+            {% for m in moods %}
+                <li>{{ m.date.strftime("%Y-%m-%d %H:%M") }} → {{ m.mood }}</li>
+            {% endfor %}
+        </ul>
+
+        <canvas id="moodChart" width="400" height="200"></canvas>
+        <script>
+            const ctx = document.getElementById('moodChart').getContext('2d');
+            const moodChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [{% for m in moods %}"{{ m.date.strftime("%m-%d") }}",{% endfor %}],
+                    datasets: [{
+                        label: 'Mood History',
+                        data: [{% for m in moods %}"{{ m.mood }}",{% endfor %}],
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    }]
+                }
+            });
+        </script>
+    {% else %}
+        <p>No moods tracked yet.</p>
+    {% endif %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
